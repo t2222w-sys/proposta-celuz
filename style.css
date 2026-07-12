@@ -1,0 +1,400 @@
+/* -------------------------------------------------------------
+   CELUZ — ESTILOS PREMIUM E DE LUXO (style.css)
+   Eletricidade e Canalização com Padrão de Excelência
+------------------------------------------------------------- */
+
+/* IMPORTAÇÃO DE FONTES */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* VARIÁVEIS DO SISTEMA DE DESIGN */
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  
+  /* Cores Luxo */
+  --color-bg-deep: #070708;       /* Fundo Carvão Ultra Escuro */
+  --color-bg-panel: #111113;      /* Fundo de Painéis/Cards */
+  --color-bg-card: rgba(20, 20, 23, 0.7); /* Glassmorphism Card */
+  
+  --color-primary: #FFD400;       /* Amarelo Celuz Original */
+  --color-primary-glow: rgba(255, 212, 0, 0.15);
+  --color-primary-dim: #E5B800;    /* Ouro Quente para Gradientes */
+  
+  --color-text-bright: #FAFAFA;   /* Texto Principal */
+  --color-text-muted: #A1A1AA;    /* Texto Secundário (cinza) */
+  --color-border: rgba(255, 255, 255, 0.08); /* Linhas técnicas de 1px */
+  --color-border-glow: rgba(255, 212, 0, 0.2);
+}
+
+/* RESET E BASE */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-bright);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* TIPOGRAFIA */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--color-text-bright);
+}
+
+p {
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Filtro especial para inverter a cor preta do logo para branco mantendo o raio amarelo original */
+.logo-filter {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* -------------------------------------------------------------
+   ASSINATURA ÚNICA: GRELHA TÉCNICA DINÂMICA & GLOW EFFECT
+------------------------------------------------------------- */
+
+/* Grelha técnica de fundo */
+.technical-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Efeito Glow interativo que segue o cursor */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 212, 0, 0.04) 0%, rgba(255, 212, 0, 0) 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+/* Linha Técnica de Divisão de Secções com "Nó" */
+.tech-divider {
+  position: relative;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border) 15%, var(--color-border) 85%, transparent);
+  width: 100%;
+  z-index: 10;
+}
+
+.tech-divider::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color-primary);
+}
+
+/* -------------------------------------------------------------
+   GLASSMORPHISM & ELEMENTOS VISUAIS PREMIUM
+------------------------------------------------------------- */
+
+.glass-panel {
+  background: var(--color-bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 212, 0, 0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -20px rgba(255, 212, 0, 0.05);
+}
+
+/* Efeito de Borda Neon Iluminada */
+.border-glow-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.border-glow-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, transparent, rgba(255, 212, 0, 0.5), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.border-glow-hover:hover::after {
+  opacity: 1;
+}
+
+/* -------------------------------------------------------------
+   ANIMAÇÕES E DETALHES DE HERO & ELEMENTOS DE LUXO
+------------------------------------------------------------- */
+
+/* Text-shine para títulos de impacto */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 40%, var(--color-primary) 70%, var(--color-primary-dim) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Botões Customizados */
+.btn-premium {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  z-index: 2;
+}
+
+.btn-premium-primary {
+  background: var(--color-primary);
+  color: #070708;
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 4px 20px rgba(255, 212, 0, 0.2);
+}
+
+.btn-premium-primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #070708;
+  box-shadow: 0 4px 30px rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-premium-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-bright);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
+
+.btn-premium-secondary:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Moldura de luxo para a imagem de "Quem Somos" */
+.premium-image-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.premium-image-frame::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border: 1px solid rgba(255, 212, 0, 0.3);
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.premium-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-image-frame:hover img {
+  transform: scale(1.05);
+}
+
+/* -------------------------------------------------------------
+   ACORDEÃO DE FAQS DINÂMICO
+------------------------------------------------------------- */
+.faq-item {
+  border-bottom: 1px solid var(--color-border);
+  padding: 20px 0;
+  cursor: pointer;
+}
+
+.faq-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--color-text-bright);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              margin-top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 0;
+}
+
+.faq-content p {
+  padding-top: 10px;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+}
+
+.faq-icon {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--color-primary);
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-item.active .faq-content {
+  max-height: 200px; /* Ajustável dinamicamente em JS se necessário */
+  margin-top: 8px;
+}
+
+/* -------------------------------------------------------------
+   BOTÃO FLUTUANTE DE WHATSAPP FIXO E CIRCULAR PERFEITO
+------------------------------------------------------------- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px !important;    /* w-14 rigoroso */
+  height: 56px !important;   /* h-14 rigoroso */
+  background-color: #25D366; /* Verde Oficial do WhatsApp */
+  color: white;
+  border-radius: 9999px;     /* rounded-full */
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  z-index: 999;
+  display: flex !important;  /* flex items-center justify-center */
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  background-color: #20ba5a;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+/* Animação de pulso no botão do WhatsApp */
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: #25D366;
+  border-radius: 9999px;
+  z-index: -1;
+  opacity: 0.4;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Animações Ambientais */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* -------------------------------------------------------------
+   RESPONSIVIDADE E AJUSTES DE FLUIDEZ
+------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .technical-grid {
+    background-size: 40px 40px; /* Grade mais densa em ecrãs pequenos */
+  }
+  
+  .cursor-glow {
+    width: 400px;
+    height: 400px;
+  }
+}

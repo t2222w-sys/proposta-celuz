@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celuz — Eletricidade e Canalização | Premium Coimbra</title>
+  
+  <!-- META TAGS SEO -->
+  <meta name="description" content="A Celuz oferece serviços premium de eletricidade e canalização em Coimbra. Instalações de excelência, comércio de materiais e assistência técnica especializada.">
+  <meta name="keywords" content="eletricista coimbra, canalizador coimbra, materiais eletricos coimbra, celuz, assistencia tecnica coimbra, instalações eletricas">
+  <meta name="author" content="Celuz">
+  
+  <!-- FAVICONS -->
+  <link rel="icon" href="https://celuz.pt/wp-content/uploads/2022/01/cropped-logoCeluz_cor-01-32x32.png" sizes="32x32">
+  <link rel="icon" href="https://celuz.pt/wp-content/uploads/2022/01/cropped-logoCeluz_cor-01-192x192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="https://celuz.pt/wp-content/uploads/2022/01/cropped-logoCeluz_cor-01-180x180.png">
+  
+  <!-- TAILWIND CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            celuz: {
+              DEFAULT: '#FFD400',
+              glow: 'rgba(255, 212, 0, 0.15)',
+              dim: '#E5B800',
+              dark: '#070708',
+              card: '#111113',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- CUSTOM STYLES -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-celuz-dark text-[#FAFAFA] font-sans antialiased overflow-x-hidden">
+
+  <!-- GRELHA TÉCNICA DINÂMICA (FUNDO) -->
+  <div class="technical-grid"></div>
+
+  <!-- HEADER / NAVEGAÇÃO -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-zinc-200/80 transition-all duration-300 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- LOGOTIPO -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img class="h-12 w-auto transition-transform duration-500 group-hover:scale-105" 
+             src="https://celuz.pt/wp-content/uploads/2022/01/logoCeluz_cor-01.png" 
+             alt="Celuz Eletricidade e Canalização">
+      </a>
+
+      <!-- MENU DESKTOP -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#servicos" class="text-sm font-semibold text-zinc-700 hover:text-yellow-600 transition-colors">Serviços</a>
+        <a href="#quem-somos" class="text-sm font-semibold text-zinc-700 hover:text-yellow-600 transition-colors">Quem Somos</a>
+        <a href="#depoimentos" class="text-sm font-semibold text-zinc-700 hover:text-yellow-600 transition-colors">Testemunhos</a>
+        <a href="#faq" class="text-sm font-semibold text-zinc-700 hover:text-yellow-600 transition-colors">Perguntas</a>
+        <a href="#contactos" class="text-sm font-semibold text-zinc-700 hover:text-yellow-600 transition-colors">Contactos</a>
+      </nav>
+
+      <!-- BOTÃO HEADER CTA -->
+      <div class="hidden md:block">
+        <a href="#" data-cta="hero" class="btn-premium btn-premium-primary text-xs tracking-wider">
+          <span>Orçamento Grátis</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- BOTÃO MENU MOBILE (HAMBURGUER) -->
+      <button id="menu-btn" class="md:hidden flex flex-col justify-center items-end gap-1.5 w-8 h-8 focus:outline-none" aria-label="Abrir Menu">
+        <span class="w-6 h-0.5 bg-zinc-800 rounded-full"></span>
+        <span class="w-4 h-0.5 bg-zinc-800 rounded-full"></span>
+        <span class="w-5 h-0.5 bg-zinc-800 rounded-full"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- MENU MOBILE (OVERLAY SLIDE-IN) -->
+  <div id="mobile-menu" class="fixed inset-0 z-[100] bg-white/98 backdrop-blur-lg transform translate-x-full transition-transform duration-500 ease-out md:hidden flex flex-col justify-between p-8 border-l border-zinc-200">
+    <div>
+      <div class="flex justify-between items-center mb-12">
+        <img class="h-10 w-auto" src="https://celuz.pt/wp-content/uploads/2022/01/logoCeluz_cor-01.png" alt="Celuz">
+        <button id="menu-close-btn" class="text-zinc-500 hover:text-zinc-800 p-2" aria-label="Fechar Menu">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6 text-2xl font-display font-semibold">
+        <a href="#servicos" class="mobile-link text-zinc-700 hover:text-yellow-600 transition-colors">Serviços</a>
+        <a href="#quem-somos" class="mobile-link text-zinc-700 hover:text-yellow-600 transition-colors">Quem Somos</a>
+        <a href="#depoimentos" class="mobile-link text-zinc-700 hover:text-yellow-600 transition-colors">Testemunhos</a>
+        <a href="#faq" class="mobile-link text-zinc-700 hover:text-yellow-600 transition-colors">Perguntas</a>
+        <a href="#contactos" class="mobile-link text-zinc-700 hover:text-yellow-600 transition-colors">Contactos</a>
+      </nav>
+    </div>
+    <div class="flex flex-col gap-4">
+      <a href="#" data-cta="hero" class="btn-premium btn-premium-primary w-full text-center">
+        <span>Falar no WhatsApp</span>
+      </a>
+      <p class="text-xs text-zinc-400 text-center">Celuz Coimbra © 2026</p>
+    </div>
+  </div>
+
+  <!-- HERO SECTION (SEM ALTURAS FIXAS - DESIGN ANTICORTE) -->
+  <section class="relative min-h-[calc(100vh-80px)] flex items-center pt-8 pb-20 md:pb-24 overflow-hidden z-10">
+    
+    <!-- BACKGROUND IMAGE COM OVERLAY GRADIENTE LUXO -->
+    <div class="absolute inset-0 z-0">
+      <img class="w-full h-full object-cover object-center opacity-30" 
+           src="https://celuz.pt/wp-content/uploads/2022/07/concept-electrician-tools-space-text-scaled.jpg" 
+           alt="Ferramentas de Eletricista Celuz">
+      <div class="absolute inset-0 bg-gradient-to-t from-celuz-dark via-[#070708]/90 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-celuz-dark/95 via-transparent to-celuz-dark/90"></div>
+    </div>
+
+    <!-- CONTEÚDO HERO -->
+    <div class="relative max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-7 flex flex-col justify-center text-left">
+        
+        <!-- TAG/EYEBROW TÉCNICO -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 w-fit mb-6 animate-pulse">
+          <span class="w-2 h-2 rounded-full bg-celuz shadow-[0_0_10px_#FFD400]"></span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Rigor Técnico em Coimbra</span>
+        </div>
+
+        <!-- TÍTULO PRINCIPAL (THESIS HERO) -->
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-[1.05] text-gradient">
+          Energia e Fluidez para o seu Espaço. <br class="hidden sm:inline">Rigor para a sua Vida.
+        </h1>
+
+        <!-- SUBTÍTULO PERSUASIVO -->
+        <p class="text-lg md:text-xl text-zinc-300 font-light mb-8 max-w-2xl">
+          Na <strong class="text-white font-semibold">Celuz</strong>, elevamos a instalação de eletricidade e canalização a um padrão de luxo. Garantimos soluções seguras, eficientes e de execução impecável para a sua casa ou empresa.
+        </p>
+
+        <!-- AÇÕES / CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center">
+          <a href="#" data-cta="hero" class="btn-premium btn-premium-primary text-center">
+            <span>Ligar WhatsApp</span>
+          </a>
+          <a href="#servicos" class="btn-premium btn-premium-secondary text-center">
+            <span>Conhecer Serviços</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- IMAGEM HERO DESTAQUE / COMPOSIÇÃO -->
+      <div class="lg:col-span-5 hidden lg:block animate-float">
+        <div class="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)]">
+          <div class="absolute inset-0 bg-gradient-to-tr from-celuz/10 via-transparent to-transparent z-10 pointer-events-none"></div>
+          <img class="w-full h-full object-cover" 
+               src="https://celuz.pt/wp-content/uploads/2022/07/concept-electrician-electrical-tools-top-view-scaled.jpg" 
+               alt="Celuz Eletricidade Material Premium">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LINHA DE DIVISÃO TÉCNICA -->
+  <div class="tech-divider"></div>
+
+  <!-- SECÇÃO DIFERENCIAIS / MÉTRICAS -->
+  <section class="py-12 bg-celuz-dark/50 relative z-10">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
+      
+      <div class="flex flex-col items-center md:items-start text-center md:text-left scroll-reveal">
+        <span class="text-3xl md:text-4xl font-extrabold text-celuz mb-2 font-display">100%</span>
+        <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Profissionais Certificados</span>
+      </div>
+
+      <div class="flex flex-col items-center md:items-start text-center md:text-left scroll-reveal">
+        <span class="text-3xl md:text-4xl font-extrabold text-celuz mb-2 font-display">24/7</span>
+        <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Assistência Rápida Coimbra</span>
+      </div>
+
+      <div class="flex flex-col items-center md:items-start text-center md:text-left scroll-reveal">
+        <span class="text-3xl md:text-4xl font-extrabold text-celuz mb-2 font-display">+15 Anos</span>
+        <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Experiência no Setor</span>
+      </div>
+
+      <div class="flex flex-col items-center md:items-start text-center md:text-left scroll-reveal">
+        <span class="text-3xl md:text-4xl font-extrabold text-celuz mb-2 font-display">Gratuito</span>
+        <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold">Orçamentos e Consultoria</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LINHA DE DIVISÃO TÉCNICA -->
+  <div class="tech-divider"></div>
+
+  <!-- SECÇÃO DE SERVIÇOS EM DESTAQUE (GRELHA DE OFERTA CLARA) -->
+  <section id="servicos" class="py-24 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- CABEÇALHO DA SECÇÃO -->
+      <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-celuz mb-3 block">As Nossas Soluções</span>
+        <h2 class="text-3xl md:text-5xl font-bold mb-6">Serviços Especializados de Engenharia Prática</h2>
+        <p class="text-zinc-400 font-light">
+          Aliamos o conhecimento técnico profundo à precisão na execução. Garantimos instalações elétricas e de canalização duradouras, seguras e em conformidade com as normas europeias.
+        </p>
+      </div>
+
+      <!-- GRELHA DE SERVIÇOS (3 CARDS PREMIUM) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- CARD 1: INSTALAÇÕES -->
+        <div class="glass-panel border-glow-hover p-8 flex flex-col justify-between min-h-[420px] scroll-reveal">
+          <div>
+            <!-- Ícone Técnico -->
+            <div class="w-12 h-12 rounded-lg bg-celuz/10 border border-celuz/20 flex items-center justify-center text-celuz mb-8">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+              </svg>
+            </div>
+            
+            <h3 class="text-2xl font-bold mb-4 font-display">Instalações</h3>
+            <p class="text-sm text-zinc-400 mb-6 leading-relaxed">
+              Execução e modernização de redes elétricas estruturadas, quadros de distribuição, iluminação inteligente de alto design, bem como sistemas completos de canalização de águas e saneamento.
+            </p>
+            <ul class="text-xs text-zinc-400 space-y-2 mb-8">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Redes de Eletricidade Doméstica & Industrial
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Sistemas de Tubagem e Escoamento de Água
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Instalação de Sanitários e Climatização
+              </li>
+            </ul>
+          </div>
+          <a href="#" data-cta="instalações" class="btn-premium btn-premium-secondary text-xs w-full text-center">
+            <span>Orçamento de Instalação</span>
+          </a>
+        </div>
+
+        <!-- CARD 2: COMÉRCIO DE MATERIAIS -->
+        <div class="glass-panel border-glow-hover p-8 flex flex-col justify-between min-h-[420px] scroll-reveal" style="transition-delay: 100ms;">
+          <div>
+            <!-- Ícone Técnico -->
+            <div class="w-12 h-12 rounded-lg bg-celuz/10 border border-celuz/20 flex items-center justify-center text-celuz mb-8">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+            </div>
+            
+            <h3 class="text-2xl font-bold mb-4 font-display">Comércio</h3>
+            <p class="text-sm text-zinc-400 mb-6 leading-relaxed">
+              Visite a nossa loja física em Coimbra. Fornecemos materiais elétricos e de canalização certificados das marcas líderes mundiais, tanto para profissionais exigentes como para clientes finais.
+            </p>
+            <ul class="text-xs text-zinc-400 space-y-2 mb-8">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Cabos, Aparelhagem e Quadros Elétricos
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Tubagens, Conetores e Acessórios de Cobre/PEX
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Iluminação LED e Domótica Eficiente
+              </li>
+            </ul>
+          </div>
+          <a href="#" data-cta="comércio" class="btn-premium btn-premium-secondary text-xs w-full text-center">
+            <span>Consultar Stock da Loja</span>
+          </a>
+        </div>
+
+        <!-- CARD 3: ASSISTÊNCIA TÉCNICA URGENTE -->
+        <div class="glass-panel border-glow-hover p-8 flex flex-col justify-between min-h-[420px] scroll-reveal" style="transition-delay: 200ms;">
+          <div>
+            <!-- Ícone Técnico -->
+            <div class="w-12 h-12 rounded-lg bg-celuz/10 border border-celuz/20 flex items-center justify-center text-celuz mb-8">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            
+            <h3 class="text-2xl font-bold mb-4 font-display">Assistência Técnica</h3>
+            <p class="text-sm text-zinc-400 mb-6 leading-relaxed">
+              Equipa de intervenção rápida para resolução de avarias elétricas, falhas de energia, curtos-circuitos, fugas de água, infiltrações ou reparação de dispositivos hidráulicos e elétricos.
+            </p>
+            <ul class="text-xs text-zinc-400 space-y-2 mb-8">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Piquetes de Emergência em Coimbra e Arredores
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Deteção e Diagnóstico Digital de Falhas
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-celuz"></span> Manutenção Preventiva para Condomínios e Empresas
+              </li>
+            </ul>
+          </div>
+          <a href="#" data-cta="assistência" class="btn-premium btn-premium-primary text-xs w-full text-center">
+            <span>Chamar Assistência Rápida</span>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LINHA DE DIVISÃO TÉCNICA -->
+  <div class="tech-divider"></div>
+
+  <!-- SECÇÃO QUEM SOMOS -->
+  <section id="quem-somos" class="py-24 bg-celuz-dark/30 relative z-10">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+      
+      <!-- FOTO LATERAL COM MOLDURA DE LUXO -->
+      <div class="lg:col-span-5 scroll-reveal">
+        <div class="premium-image-frame aspect-[4/5] max-w-md mx-auto shadow-2xl">
+          <img src="https://celuz.pt/wp-content/uploads/2022/07/emmanuel-ikwuegbu-0-kl1BjvFc-unsplash-scaled.jpg" 
+               alt="Técnico Especialista Celuz a trabalhar com rigor">
+        </div>
+      </div>
+
+      <!-- TEXTO QUEM SOMOS -->
+      <div class="lg:col-span-7 flex flex-col justify-center scroll-reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-celuz mb-3 block">Compromisso e Rigor</span>
+        <h2 class="text-3xl md:text-5xl font-bold mb-6">A Referência Técnica em Celas e toda a região de Coimbra</h2>
+        <div class="space-y-6 text-zinc-300 font-light leading-relaxed">
+          <p>
+            Sediada na prestigiada zona de <strong class="text-white font-medium">Celas, em Coimbra</strong>, a <strong class="text-white font-medium">Celuz</strong> nasceu com o propósito claro de elevar a qualidade e a segurança das infraestruturas de eletricidade e canalização.
+          </p>
+          <p>
+            Compreendemos que uma rede elétrica ou hidráulica de excelência não é apenas uma necessidade funcional, mas a base do conforto e segurança de qualquer habitação ou espaço comercial. Por isso, trabalhamos exclusivamente com materiais certificados e técnicos qualificados.
+          </p>
+          <p>
+            Mais do que prestar serviços, construímos relações de confiança a longo prazo. Quer precise de um simples disjuntor na nossa loja física, quer procure uma intervenção completa de renovação técnica, a nossa dedicação ao rigor mantém-se inabalável.
+          </p>
+        </div>
+        
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href="#" data-cta="geral" class="btn-premium btn-premium-primary text-center">
+            <span>Falar com a Nossa Equipa</span>
+          </a>
+          <a href="https://goo.gl/maps/9XFW7rAcq4nDBACx7" target="_blank" rel="noopener" class="btn-premium btn-premium-secondary text-center">
+            <svg class="w-5 h-5 text-celuz" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+            <span>Ver Localização no Mapa</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LINHA DE DIVISÃO TÉCNICA -->
+  <div class="tech-divider"></div>
+
+  <!-- SECÇÃO DE PROVA SOCIAL (DEPOIMENTOS) -->
+  <section id="depoimentos" class="py-24 relative z-10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- CABEÇALHO -->
+      <div class="text-center max-w-3xl mx-auto mb-16 scroll-reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-celuz mb-3 block">Testemunhos Reais</span>
+        <h2 class="text-3xl md:text-5xl font-bold mb-6">A Confiança de quem Escolhe a Celuz</h2>
+        <p class="text-zinc-400 font-light">
+          A satisfação dos nossos clientes é a prova mais fidedigna do nosso profissionalismo. Veja a opinião de quem já conta com a nossa assistência técnica e materiais em Coimbra.
+        </p>
+      </div>
+
+      <!-- CAROUSEL / GRELHA DE TESTEMUNHOS -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- DEPOIMENTO 1 -->
+        <div class="glass-panel p-8 flex flex-col justify-between scroll-reveal">
+          <div>
+            <!-- Aspas e Estrelas -->
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-5xl font-serif text-celuz/30 leading-none">“</span>
+              <div class="flex gap-1 text-celuz">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-300 font-light leading-relaxed italic mb-6">
+              "Recorri à Celuz para remodelar a canalização da minha cozinha em Celas. Foram de uma rapidez incrível e o trabalho ficou impecável. Limpeza e profissionalismo nota 10."
+            </p>
+          </div>
+          <div>
+            <div class="h-px bg-white/5 my-4"></div>
+            <div class="font-display font-semibold text-white">João Vasconcelos</div>
+            <div class="text-xs text-zinc-500">Residente em Celas, Coimbra</div>
+          </div>
+        </div>
+
+        <!-- DEPOIMENTO 2 -->
+        <div class="glass-panel p-8 flex flex-col justify-between scroll-reveal" style="transition-delay: 100ms;">
+          <div>
+            <!-- Aspas e Estrelas -->
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-5xl font-serif text-celuz/30 leading-none">“</span>
+              <div class="flex gap-1 text-celuz">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-300 font-light leading-relaxed italic mb-6">
+              "Tive um curto-circuito grave a um sábado à noite. O piquete da Celuz respondeu prontamente e resolveu o problema com total segurança. Um serviço de urgência de extrema confiança!"
+            </p>
+          </div>
+          <div>
+            <div class="h-px bg-white/5 my-4"></div>
+            <div class="font-display font-semibold text-white">Margarida Fonseca</div>
+            <div class="text-xs text-zinc-500">Proprietária de Comércio Local</div>
+          </div>
+        </div>
+
+        <!-- DEPOIMENTO 3 -->
+        <div class="glass-panel p-8 flex flex-col justify-between scroll-reveal" style="transition-delay: 200ms;">
+          <div>
+            <!-- Aspas e Estrelas -->
+            <div class="flex justify-between items-center mb-6">
+              <span class="text-5xl font-serif text-celuz/30 leading-none">“</span>
+              <div class="flex gap-1 text-celuz">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>
+              </div>
+            </div>
+            <p class="text-sm text-zinc-300 font-light leading-relaxed italic mb-6">
+              "Compro todos os materiais elétricos para as minhas obras na loja da Celuz. O atendimento ao balcão é super técnico, ajudam sempre a encontrar as melhores soluções e o stock é ótimo."
+            </p>
+          </div>
+          <div>
+            <div class="h-px bg-white/5 my-4"></div>
+            <div class="font-display font-semibold text-white">Eng. Rui Santos</div>
+            <div class="text-xs text-zinc-500">Empreiteiro e Eletricista Parceiro</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LINHA DE DIVISÃO TÉCNICA -->
+  <div class="tech-divider"></div>
+
+  <!-- SECÇÃO DE FAQs (PERGUNTAS FREQUENTES ACCORDION) -->
+  <section id="faq" class="py-24 bg-celuz-dark/30 relative z-10">
+    <div class="max-w-4xl mx-auto px-6">
+      
+      <!-- CABEÇALHO -->
+      <div class="text-center mb-16 scroll-reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-celuz mb-3 block">FAQ</span>
+        <h2 class="text-3xl md:text-5xl font-bold mb-4">Esclareça as suas Dúvidas</h2>
+        <p class="text-zinc-400 font-light">Respostas claras sobre o funcionamento dos nossos serviços, loja e prazos.</p>
+      </div>
+
+      <!-- ACORDEÃO -->
+      <div class="glass-panel p-8 border border-white/5 divide-y divide-white/5 scroll-reveal">
+        
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Qual o tempo de resposta para urgências em Coimbra?</span>
+            <svg class="faq-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p>
+              Para situações urgentes (como avarias elétricas totais ou fugas de água ativas) em Coimbra, a nossa equipa de piquete tenta chegar ao local no espaço de 30 a 60 minutos, dependendo do trânsito e da localização exata.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Os orçamentos de instalação têm custos?</span>
+            <svg class="faq-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p>
+              Não. Na Celuz, todos os orçamentos para novas instalações, renovações ou projetos de média/grande dimensão são elaborados de forma totalmente gratuita e sem qualquer compromisso.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Onde fica a vossa loja e o que posso comprar nela?</span>
+            <svg class="faq-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p>
+              A nossa loja física situa-se na Rua Dr. António José de Almeida 337, em Celas, Coimbra. Comercializamos uma vasta gama de lâmpadas, cablagem, aparelhagem (interruptores/tomadas), disjuntores, canalizações PEX, PVC, cobre, ferramentas e acessórios técnicos das marcas mais reputadas.
+            </p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button class="faq-trigger" aria-expanded="false">
+            <span>Os vossos serviços têm garantia?</span>
+            <svg class="faq-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+          <div class="faq-content">
+            <p>
+              Sim, absolutamente. Todos os trabalhos executados pela nossa equipa técnica estão protegidos por garantia legal, assegurando que qualquer desconformidade ou ajuste necessário pós-intervenção é resolvido sem custos adicionais.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LINHA DE DIVISÃO TÉCNICA -->
+  <div class="tech-divider"></div>
+
+  <!-- SECÇÃO DE CONTACTOS / MENSAGEM FINAL -->
+  <section id="contactos" class="py-24 relative overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+      
+      <!-- INFORMAÇÕES DE CONTACTO -->
+      <div class="lg:col-span-6 space-y-12 scroll-reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-celuz mb-3 block">Canais Diretos</span>
+          <h2 class="text-3xl md:text-5xl font-bold mb-6">Prontos para Responder à sua Necessidade</h2>
+          <p class="text-zinc-400 font-light leading-relaxed">
+            Estamos em Celas, no coração de Coimbra, de portas abertas para o aconselhar ou para enviar um técnico especializado ao seu local. Entre em contacto pelos nossos meios oficiais ou faça-nos uma visita.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          
+          <!-- Endereço Físico -->
+          <a href="https://goo.gl/maps/9XFW7rAcq4nDBACx7" target="_blank" rel="noopener" class="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-celuz/30 transition-all group">
+            <div class="w-12 h-12 rounded-lg bg-celuz/10 flex items-center justify-center text-celuz shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Loja Física / Sede</span>
+              <p class="text-white font-medium mt-1">Rua Dr. António José de Almeida 337</p>
+              <p class="text-xs text-zinc-400">3000-045 Coimbra (Celas)</p>
+            </div>
+          </a>
+
+          <!-- Telemóvel & WhatsApp -->
+          <a href="#" data-cta="hero" class="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-celuz/30 transition-all group">
+            <div class="w-12 h-12 rounded-lg bg-celuz/10 flex items-center justify-center text-celuz shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Telemóvel & WhatsApp (Móvel Nacional)</span>
+              <p class="text-white font-medium mt-1">+351 912 832 486</p>
+              <p class="text-xs text-zinc-400">Disponível para chamadas e mensagens</p>
+            </div>
+          </a>
+
+          <!-- Telefone Fixo -->
+          <a href="tel:+351239133522" class="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-celuz/30 transition-all group">
+            <div class="w-12 h-12 rounded-lg bg-celuz/10 flex items-center justify-center text-celuz shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Telefone Fixo (Fixo Nacional)</span>
+              <p class="text-white font-medium mt-1">+351 239 133 522</p>
+              <p class="text-xs text-zinc-400">Atendimento comercial em horário de loja</p>
+            </div>
+          </a>
+
+          <!-- Email Oficial -->
+          <a href="mailto:geral@celuz.pt" class="flex gap-4 p-4 rounded-xl bg-white/5 border border-white/5 hover:border-celuz/30 transition-all group">
+            <div class="w-12 h-12 rounded-lg bg-celuz/10 flex items-center justify-center text-celuz shrink-0 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Correio Eletrónico</span>
+              <p class="text-white font-medium mt-1">geral@celuz.pt</p>
+              <p class="text-xs text-zinc-400">Orçamentos e esclarecimentos formais</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- PAINEL DE CONTACTO RÁPIDO PERSUASIVO -->
+      <div class="lg:col-span-6 bg-celuz-card border border-white/5 p-8 md:p-12 rounded-2xl relative scroll-reveal">
+        <div class="absolute -top-1 px-4 py-1 bg-celuz text-[#070708] font-display font-semibold text-xs tracking-wider uppercase rounded-full">
+          Garantia de Resposta
+        </div>
+        
+        <h3 class="text-2xl font-bold mb-6 font-display">Agende Agora a sua Intervenção</h3>
+        <p class="text-zinc-400 text-sm font-light mb-8 leading-relaxed">
+          Esqueça os formulários de contacto lentos que demoram dias a responder. O nosso atendimento é direto, dinâmico e focado na resolução imediata. Fale agora diretamente connosco via WhatsApp e agende o seu serviço ou tire as suas dúvidas de stock.
+        </p>
+
+        <div class="space-y-4">
+          <a href="#" data-cta="urgente" class="btn-premium btn-premium-primary w-full text-center py-4 flex items-center justify-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+            <span>Urgências / Piquete Rápido</span>
+          </a>
+          <a href="#" data-cta="hero" class="btn-premium btn-premium-secondary w-full text-center py-4">
+            <span>Pedir Orçamento Grátis</span>
+          </a>
+        </div>
+        
+        <div class="mt-8 flex justify-center items-center gap-4 text-xs text-zinc-500">
+          <span class="flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-celuz" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            Proteção de Dados Garantida
+          </span>
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-700"></span>
+          <span>Resposta em poucos minutos</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-celuz-dark border-t border-white/5 py-12 relative z-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+      
+      <!-- LOGO E COPYRIGHT -->
+      <div class="flex flex-col items-center md:items-start gap-4">
+        <img class="logo-filter h-10 w-auto" src="https://celuz.pt/wp-content/uploads/2022/01/logoCeluz_cor-01.png" alt="Celuz">
+        <p class="text-xs text-zinc-500 text-center md:text-left">
+          © Celuz | 2026. Todos os direitos reservados.
+        </p>
+      </div>
+
+      <!-- LINKS FOOTER -->
+      <div class="flex flex-wrap justify-center gap-8 text-xs text-zinc-400 font-medium">
+        <a href="#servicos" class="hover:text-celuz transition-colors">Serviços</a>
+        <a href="#quem-somos" class="hover:text-celuz transition-colors">Quem Somos</a>
+        <a href="#depoimentos" class="hover:text-celuz transition-colors">Testemunhos</a>
+        <a href="#contactos" class="hover:text-celuz transition-colors">Contactos</a>
+        <a href="https://www.facebook.com/celuzcoimbra" target="_blank" rel="noopener" class="hover:text-celuz transition-colors flex items-center gap-1.5">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+            <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+          </svg>
+          Facebook
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE DO WHATSAPP FIXO E REDONDO PERFEITO (W-14 H-14) -->
+  <a href="#" data-cta="urgente" class="whatsapp-float" aria-label="Falar connosco pelo WhatsApp">
+    <!-- Ícone SVG centralizado perfeito -->
+    <svg viewBox="0 0 448 512">
+      <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L3 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+    </svg>
+  </a>
+
+  <!-- LOGIC SCRIPTS -->
+  <script src="app.js"></script>
+</body>
+</html>
